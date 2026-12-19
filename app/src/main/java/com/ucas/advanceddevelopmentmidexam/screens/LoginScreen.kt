@@ -21,6 +21,8 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
@@ -148,18 +150,22 @@ fun LoginScreen(
                 else
                     PasswordVisualTransformation(),
             trailingIcon = {
-                TextButton(
+                IconButton(
                     onClick = {
                         passwordVisibility = !passwordVisibility
                     }
                 ) {
-                    Text(
-                        text =
+                    Icon(
+                        painter = painterResource(
                             if (passwordVisibility)
-                                "Hide"
+                                R.drawable.ic_visibility
                             else
-                                "Show",
-                        color = MainText
+                                R.drawable.ic_visibility_off
+                        ),
+                        contentDescription = if (passwordVisibility)
+                            "Hide password" else "Show password",
+                        tint = MainText,
+                        modifier = Modifier.size(24.dp)
                     )
                 }
             },
